@@ -1,0 +1,251 @@
+---
+import Head from "../components/Head.astro";
+import Foot from "../components/Foot.astro";
+---
+
+<html lang="eng">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Math</title>
+  </head>
+
+  <style lang="scss">
+    $garis: 2px solid #ddd;
+    @mixin sidebar-box {
+      background: #f7f7f7;
+      padding: 0.7em 1em;
+      border-radius: 17px;
+      transition: 0.3s ease;
+      display: block;
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        background: #e0e0e0;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: #fff;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 350px;
+      border-right: 2px solid #ddd;
+      padding: 2em 1.5em;
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        margin-bottom: 1em;
+      }
+      a {
+        @include sidebar-box;
+      }
+    }
+
+    main {
+      margin-top: 5rem;
+      padding: 2em;
+      max-width: 67%;
+      h1 {
+        margin-top: 0;
+        color: #333;
+      }
+      .materi {
+        border-bottom: $garis;
+      }
+      .konsep {
+        border-bottom: $garis;
+      }
+    }
+
+    .main-soal {
+      width: 100%;
+      height: auto;
+      img {
+        max-width: 90%;
+        height: auto;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+      button {
+        width: 15%;
+        @include sidebar-box;
+        border: 0.4cap;
+        margin-left: 75%;
+        font-weight: bold;
+      }
+    }
+
+    .content {
+      display: none;
+      background: #f7f7f7;
+      margin-top: 1em;
+      padding: 1em;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      animation: fadeIn 0.3s ease;
+	  width: 87%;
+    }
+  </style>
+
+  <body>
+    <Head />
+
+    <div class="container">
+      <aside class="sidebar">
+        <h2>Sinau Matriks</h2>
+        <ul>
+          <li><a href="#" class="materi">Materi</a></li>
+          <li><a href="#konsep" class="konsep">Konsep</a></li>
+          <li><a href="#soal" class="soal">Soal & Pembahasan</a></li>
+        </ul>
+      </aside>
+
+      <main>
+        <h1>Matriks Invers</h1>
+        <div class="materi">
+          <p id="konsep">
+            Invers matriks adalah kebalikan dari matriks asli yang, jika
+            dikalikan, akan menghasilkan matriks identitas. Sebuah matriks
+            memiliki invers jika determinannya tidak sama dengan nol. Untuk
+            matriks ordo (2 x 2), inversnya dapat ditemukan dengan menukar
+            posisi elemen diagonal utama, memberi tanda negatif pada elemen
+            lainnya, dan membagi setiap elemen dengan determinannya.
+          </p>
+        </div>
+        <div class="konsep">
+          <h2>Konsep Matriks Invers</h2>
+          <p>
+            <strong>Definisi:</strong><br />
+            Jika matriks <span class="math">A</span> memiliki invers yang dinotasikan
+            <span class="math">A⁻¹</span>, maka berlaku:
+          </p>
+          <p class="formula">A × A⁻¹ = A⁻¹ × A = I</p>
+
+          <p>
+            <strong>Matriks Identitas (I):</strong><br />
+            Matriks persegi dengan elemen 1 di diagonal utama dan 0 di tempat lain.
+          </p>
+
+          <p>
+            <strong>Matriks Singular:</strong><br />
+            Matriks yang tidak memiliki invers, biasanya karena determinannya bernilai
+            0.
+          </p>
+
+          <h2>Cara Menghitung Invers Matriks</h2>
+
+          <ol>
+            <li>
+              <strong>Hitung Determinan (det(A))</strong><br />
+              Langkah pertama yang krusial. Jika <span class="math"
+                >det(A) = 0</span
+              >, maka matriks <span class="math">A</span> tidak memiliki invers.
+            </li>
+
+            <li>
+              <strong>Temukan Minor (Mᵢⱼ) dan Kofaktor (Cᵢⱼ)</strong><br />
+              <em>Minor</em> adalah determinan dari submatriks yang diperoleh dengan
+              menghapus baris ke-<span class="math">i</span> dan kolom ke-<span
+                class="math">j</span
+              >.<br />
+              <em>Kofaktor</em> dihitung menggunakan rumus:<br />
+              <p class="formula">Cᵢⱼ = (-1)⁽ⁱ⁺ʲ⁾ × Mᵢⱼ</p>
+            </li>
+
+            <li>
+              <strong>Hitung Adjoin (adj(A))</strong><br />
+              Adjoin adalah transpose dari matriks kofaktornya.
+            </li>
+
+            <li id="soal">
+              <strong>Gunakan Rumus Invers Matriks</strong><br />
+              Rumus umum untuk mencari invers adalah:<br />
+              <p class="formula">A⁻¹ = (1 / det(A)) × adj(A)</p>
+            </li>
+          </ol>
+        </div>
+        <div class="soal1">
+          <h2>Soal & Pembahasan</h2>
+		  <div class="main">
+			<div class="main-soal">
+			  <img src="/images/Soal1.png" alt="" />
+			  <button class="toggleButton">Pembahasan</button>
+			  <div class="content">
+				<p>Pembahasan</p>
+				<img src="/images/P1.png" alt="">
+			  </div>
+			</div>
+		  </div>
+        </div>
+		<br>
+		<div class="soal2">
+		  <div class="main">
+			<div class="main-soal">
+			  <img src="/images/Soal2.png" alt="" />
+			  <button class="toggleButton">Pembahasan</button>
+			  <div class="content">
+				<p>Pembahasan</p>
+				<img src="/images/P2.png" alt="">
+			  </div>
+			</div>
+		  </div>
+        </div>
+		<br>
+		<div class="soal3">
+			<h4>Soal TKA</h4>
+		  <div class="main">
+			<div class="main-soal">
+			  <img src="/images/Soal3.jpg" alt="" />
+			  <button class="toggleButton">Pembahasan</button>
+			  <div class="content">
+				<p>Pembahasan</p>
+				<img src="/images/PTKA.jpg" alt="">
+			  </div>
+			</div>
+		  </div>
+        </div>
+      </main>
+    </div>
+	<Foot />
+    <script is:raw>
+      const buttons = document.querySelectorAll(".toggleButton");
+      const contents = document.querySelectorAll(".content");
+
+      buttons.forEach((button, index) => {
+        const content = contents[index];
+
+        button.addEventListener("click", () => {
+          if (content.style.display === "block") {
+            content.style.display = "none";
+            button.textContent = "Pembahasan";
+          } else {
+            content.style.display = "block";
+            button.textContent = "Sembunyikan";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
